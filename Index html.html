@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Julie Umutesi - Marketing & Analytics Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 60px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .title {
+            font-size: 1.3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #555;
+            font-size: 0.95rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .education-item, .skill-category {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .degree {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .field {
+            color: #667eea;
+            font-weight: 500;
+        }
+        
+        .status {
+            color: #27ae60;
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+        
+        .skill-item {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .about-text {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin-top: 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+            box-shadow: none;
+        }
+        
+        .cta-button.secondary:hover {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .header, .card {
+                padding: 20px;
+            }
+            
+            .cta-button {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="profile-img">JU</div>
+            <h1 class="name">Julie Umutesi</h1>
+            <p class="title">Marketing Professional & Business Analytics Student</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>julie.umutesi@email.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span>+1 (555) 123-4567</span>
+                </div>
+                <div class="contact-item">
+                    <span>💼</span>
+                    <span>LinkedIn: /in/julieumutesi</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span>Location Available</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- About Section -->
+            <div class="card full-width">
+                <h2>
+                    <span class="icon">👋</span>
+                    About Me
+                </h2>
+                <p class="about-text">
+                    I'm a dynamic marketing professional with a strong foundation in sales and customer engagement, currently expanding my expertise in business analytics. My unique combination of creative marketing insight and data-driven analytical skills positions me to bridge the gap between customer needs and business intelligence. I'm passionate about leveraging data to create compelling marketing strategies that drive real business results.
+                </p>
+            </div>
+
+            <!-- Education Section -->
+            <div class="card">
+                <h2>
+                    <span class="icon">🎓</span>
+                    Education
+                </h2>
+                <div class="education-item">
+                    <div class="degree">Master's Degree</div>
+                    <div class="field">Business Analytics</div>
+                    <div class="status">Currently Pursuing</div>
+                </div>
+                <div class="education-item">
+                    <div class="degree">Bachelor's Degree</div>
+                    <div class="field">Marketing and Sales</div>
+                    <div class="status">Completed</div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="card">
+                <h2>
+                    <span class="icon">🚀</span>
+                    Core Skills
+                </h2>
+                <div class="skill-category">
+                    <h4 style="margin-bottom: 15px; color: #2c3e50;">Marketing & Sales</h4>
+                    <div class="skills-grid">
+                        <div class="skill-item">Digital Marketing</div>
+                        <div class="skill-item">Sales Strategy</div>
+                        <div class="skill-item">Brand Management</div>
+                        <div class="skill-item">Customer Relations</div>
+                        <div class="skill-item">Content Marketing</div>
+                        <div class="skill-item">Market Research</div>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h4 style="margin-bottom: 15px; color: #2c3e50;">Analytics & Data</h4>
+                    <div class="skills-grid">
+                        <div class="skill-item">Data Analysis</div>
+                        <div class="skill-item">Statistical Modeling</div>
+                        <div class="skill-item">Business Intelligence</div>
+                        <div class="skill-item">Excel/SQL</div>
+                        <div class="skill-item">Tableau/PowerBI</div>
+                        <div class="skill-item">Python/R</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Focus -->
+            <div class="card">
+                <h2>
+                    <span class="icon">🎯</span>
+                    Professional Focus
+                </h2>
+                <div class="education-item">
+                    <div class="degree">Data-Driven Marketing</div>
+                    <p style="margin-top: 8px; color: #666;">Combining traditional marketing expertise with modern analytics to create targeted, measurable campaigns.</p>
+                </div>
+                <div class="education-item">
+                    <div class="degree">Customer Analytics</div>
+                    <p style="margin-top: 8px; color: #666;">Understanding customer behavior through data analysis to improve acquisition and retention strategies.</p>
+                </div>
+                <div class="education-item">
+                    <div class="degree">Business Intelligence</div>
+                    <p style="margin-top: 8px; color: #666;">Transforming complex data into actionable insights that drive strategic business decisions.</p>
+                </div>
+            </div>
+
+            <!-- Career Objectives -->
+            <div class="card">
+                <h2>
+                    <span class="icon">✨</span>
+                    Career Objectives
+                </h2>
+                <p class="about-text">
+                    Seeking opportunities to apply my marketing background and emerging analytics skills in roles such as:
+                </p>
+                <div style="margin-top: 15px;">
+                    <div class="skill-item" style="margin-bottom: 10px; text-align: left;">Marketing Analyst</div>
+                    <div class="skill-item" style="margin-bottom: 10px; text-align: left;">Business Intelligence Specialist</div>
+                    <div class="skill-item" style="margin-bottom: 10px; text-align: left;">Data-Driven Marketing Manager</div>
+                    <div class="skill-item" style="margin-bottom: 10px; text-align: left;">Customer Insights Analyst</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2 style="margin-bottom: 20px; color: #2c3e50;">Let's Connect & Collaborate</h2>
+            <p style="margin-bottom: 25px; color: #666; font-size: 1.1rem;">
+                Ready to bring marketing creativity and analytical rigor to your team
+            </p>
+            <a href="mailto:julie.umutesi@email.com" class="cta-button">Get In Touch</a>
+            <a href="#" class="cta-button secondary">Download Resume</a>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling and interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate cards on scroll
+            const cards = document.querySelectorAll('.card, .header, .cta-section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Add click animation to skill items
+            document.querySelectorAll('.skill-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1.05)';
+                    }, 100);
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
